@@ -53,7 +53,7 @@ Nie zapomnij też o zmianie ścieżki, którą będziesz wykorzystywał w menu!
 ```
 Po przejściu na przeglądarkę i odświeżeniu strony, w zakładce _Dodaj ofertę_ powinna pokazać się wprowadzona wcześniej informacja.
 13. Przejdźmy do dodawania formularza. Osadźmy go także w Mat Card. 
-```
+```html
 <mat-card>
   <form class="example-form">
     <!-- tutaj kod formularza -->
@@ -61,3 +61,77 @@ Po przejściu na przeglądarkę i odświeżeniu strony, w zakładce _Dodaj ofert
 </mat-card>
 ```
 14. Przydało by się dodać jakiś komponent, np. input (wprowadzanie tekstu - pole tekstowe). Lista komponentów dla formularzy dostępna jest [https://material.angular.io/components/categories/forms](tutaj). Na przed chwilą podanej stronie przejdźmy do input a następnie do zakładki API. W pierwszym kodzie w pierwszym nagłówku jaki się pojawi wyświetla się informacja jaki moduł musimy zaimportować aby użyć tego komponentu. Jest to _MatInputModule_. Przejdźmy więc do pliku app.module.ts i do imports w @NgModule dodajmy _MatInputModule_. Podkreśli się on na czerwono, kliknijmy na niego i zaimportujmy (alt + spacja -> enter).
+15. Po zaimportowaniu komponentu możemy już go użyć w naszym pliku .html. Jak? Spójrzmy na zakładkę examples dokumentacji Angular Material. Przy danym przykładzie mamy ikonę podglądu kodu. Kod dzieli się na kod html, kod typescript i kod css. Nas interesuje w tym momencie głównie kod html. Warto przejrzeć wszystkie przykłady i jak najwięcej z nich wyciągnąć. Spojrzyć też na dane z modelu jakie mają być wprowadzane. Ciekawym przykładem jest _Inputs in a form_. Bazując na modelu dziedziny, prototypach i własnej analizie będziemy tworzyć formularz. Ja powstawiam najpierw pola typu Input.
+```html
+    <mat-form-field class="example-full-width">
+      <input matInput placeholder="Tytuł">
+    </mat-form-field>
+    <table class="example-full-width" cellspacing="0"><tr>
+      <td><mat-form-field class="example-full-width">
+        <input matInput placeholder="Cena minimalna" type="number">
+      </mat-form-field></td>
+      <td><mat-form-field class="example-full-width">
+        <input matInput placeholder="Cena maksymalna" type="number">
+      </mat-form-field></td>
+    </tr></table>
+```
+16. Zapewne po dodaniu tych pól i odświeżeniu strony zauważysz, że coś nie działa jak powinno. Świetnym narzędziem do debugowania jest konsola programisty (ctrl + shift + i w Chrome). Pojawił się tam komunikat, że trzeba zaimportować moduł _BrowserAnimationsModule_. Śmiało! Już wiesz jak to robić, dodaj odpowiedni wpis do odpowiedniego pliku.
+17. W przypadku oferty, na pierwszy rzut oka trzy pola tekstowe to wszystko. Zajmijmy się teraz polem promocji. Będzie to _Slide toggle_ ze strony dokumentacji przytoczonej wcześniej. Patrzymy na przykład i doklejamy taki fragment kodu:
+```html
+<mat-slide-toggle>Czy wyróżnić ofertę?</mat-slide-toggle>
+```
+18. Odśwież stronę. Widzisz białą stronę? Zapomniałeś zaimportować odpowiedniego modułu w aplikacji. Znajdź w dokumentacji o który moduł chodzi (zakładka API) i zrób to.
+19. Formularz dodawania oferty nabiera kształtów, ale brakuje jeszcze list wyboru (do typów enumeratywnych oraz miejscowości nadania i docelowej). Zazwyczaj do samego wstawienia komponentów wystarczy nam przeglądanie przykładów. Jeżeli chcemy jakieś niestandardowe zachowanie to odwołujemy się do zakładki API. Do miast potrzebujemy listy wyboru pojedynczej opcji, o takiej:
+```html
+    <table class="example-full-width" cellspacing="0"><tr>
+      <td><mat-form-field class="example-full-width">
+      <mat-select placeholder="Miasto początkowe">
+        <mat-option>Warszawa</mat-option>
+        <mat-option>Kraków</mat-option>
+        <mat-option>Pruszków</mat-option>
+        <mat-option>Halinów</mat-option>
+        <mat-option>Ostrów Mazowiecka</mat-option>
+      </mat-select>
+    </mat-form-field></td>
+      <td><mat-form-field class="example-full-width">
+      <mat-select placeholder="Miasto docelowe">
+        <mat-option>Warszawa</mat-option>
+        <mat-option>Kraków</mat-option>
+        <mat-option>Pruszków</mat-option>
+        <mat-option>Halinów</mat-option>
+        <mat-option>Ostrów Mazowiecka</mat-option>
+      </mat-select>
+    </mat-form-field></td>
+    </tr></table>
+```
+Korzystasz z nowego komponentu, co musisz zrobić? Yhym!
+20. Teraz czas na listy wyboru wielokrotnego wyboru. Komponent ten sam, więc dobra wiadomość, że nie musisz go znowu importować. [Tutaj](https://material.angular.io/components/select/overview#multiple-selection) jest przykład z wyborem wielokrotnym. Nie potrzebujemy na razie generowania listy z obiektów javascript, więc po małej przeróbce kodu otrzymujemy:
+```html
+<mat-form-field>
+  <mat-select placeholder="Toppings" [formControl]="toppings" multiple>
+    <mat-option *ngFor="let topping of toppingList" [value]="topping">{{topping}}</mat-option>
+  </mat-select>
+</mat-form-field>
+```
+21. Na koniec został do dodania komponent ustawiania czasu. W końcu oferta musi dotyczyć konkretnego dnia i godziny. [Datepicker](https://material.angular.io/components/datepicker/overview) pozwoli nam na dodanie kalendarza, niestety do godzin nie ma komponentu w tym pakiecie (są jedynie zewnętrzne), więc wyratujemy się wpisywaniem godziny do pola tekstowego. 
+```html
+<table class="example-full-width" cellspacing="0"><tr>
+      <td><mat-form-field class="example-full-width">
+      <input matInput [matDatepicker]="picker" placeholder="Data wyjazdu">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field></td>
+      <td><mat-form-field class="example-full-width">
+        <input matInput placeholder="Godzina wyjazdu" type="time">
+      </mat-form-field></td>
+    </tr></table>
+```
+Konsola pokazuje nam po odpaleniu strony, że musimy zaimportować moduł adaptera. Wybierzmy _MatNativeDateModule_ i zaimportujmy go.
+22. Formularz gotowy. Jeżeli wszystko działa i uważasz, że analiza danych jest kompletna i inni też tak uważają, możesz zgłosić go do połączenia. Najpierw za-commit-uj swoje zmiany. Alt + 9. To jest magiczne okno zarządzania repozytorium. Wcisnij Ctrl + K. Pokażą się zmienione pliki i dodane przez Ciebie. Zazwyczaj zaznaczasz je wszystkie, ale warto przejrzeć czy na pewno zrobiłeś zmiany w tych plikach. Po zaznaczeniu pod spodem wpisz komentarz do Commita, np. _Dodanie podstrony dodawania oferty wraz z formatką._. Po prawej stronie w Author wpisz:
+> NickZGitHub <email_z_github>
+
+np.
+> VictorAtPL <p.podbielski@gmail.com>
+
+Z opcji pod spodem ma być zaznaczone tylko _Optimize imports_. Następnie najedź na Commit i kliknij Commit and push. W nowym oknie kliknij Push. Teraz Twoje zmiany widoczne są na GitHub. Należy zrobić Pull requesta, czyli zadanie dla mnie, w którym zweryfikuję kod, poprawność jego działania, a jak będzie źle to będziesz mógł wypchnąć kolejne zmiany na swojej gałęzi przez połączeniem Twojego kodu z głównym kodem aplikacji. Menu VCS -> Git -> Create Pull Request. W Title ważne aby było przekazane co jest głównym powodem Pull requesta, np. _Dodanie podstrony dodawania oferty wraz z formatką_. Kliknij OK. Pull request został utworzony. Wejdź na GitHub, odszukaj swój pull request i w Reviewers i Assigners dodaj mnie (VictorAtPL).
+23. Pull request, który został utworzony podczas tego mini-kursu to: [ten](https://github.com/VictorAtPL/FastCourier/pull/1/files) Po przejściu do zakładki _Files changed_ widać, co zmieniłem względem stanu początkowego kursu (master). Dobry podgląd dla Was.
