@@ -120,7 +120,7 @@ Korzystasz z nowego komponentu, co musisz zrobić? Yhym!
 </mat-form-field>
 ```
 
-21. Na koniec został do dodania komponent ustawiania czasu. W końcu oferta musi dotyczyć konkretnego dnia i godziny. [Datepicker](https://material.angular.io/components/datepicker/overview) pozwoli nam na dodanie kalendarza, niestety do godzin nie ma komponentu w tym pakiecie (są jedynie zewnętrzne), więc wyratujemy się wpisywaniem godziny do pola tekstowego. 
+21a. Na koniec został do dodania komponent ustawiania czasu. W końcu oferta musi dotyczyć konkretnego dnia i godziny. [Datepicker](https://material.angular.io/components/datepicker/overview) pozwoli nam na dodanie kalendarza, niestety do godzin nie ma komponentu w tym pakiecie (są jedynie zewnętrzne), więc wyratujemy się wpisywaniem godziny do pola tekstowego. 
 ```html
 <table class="example-full-width" cellspacing="0"><tr>
       <td><mat-form-field class="example-full-width">
@@ -134,6 +134,8 @@ Korzystasz z nowego komponentu, co musisz zrobić? Yhym!
     </tr></table>
 ```
 Konsola pokazuje nam po odpaleniu strony, że musimy zaimportować moduł adaptera. Wybierzmy _MatNativeDateModule_ i zaimportujmy go.
+
+21b. Zapomnielibyśmy o przycisku potwierdzającym chęć dodania oferty. Podaję link i liczę, że po tym mini-kursie już dasz radę dodać przycisk sam: [link](https://material.angular.io/components/button/examples)
 
 22. Formularz gotowy. Jeżeli wszystko działa i uważasz, że analiza danych jest kompletna i inni też tak uważają, możesz zgłosić go do połączenia. Najpierw za-commit-uj swoje zmiany. Alt + 9. To jest magiczne okno zarządzania repozytorium. Wcisnij Ctrl + K. Pokażą się zmienione pliki i dodane przez Ciebie. Zazwyczaj zaznaczasz je wszystkie, ale warto przejrzeć czy na pewno zrobiłeś zmiany w tych plikach. Po zaznaczeniu pod spodem wpisz komentarz do Commita, np. _Dodanie podstrony dodawania oferty wraz z formatką._. Po prawej stronie w Author wpisz:
 > NickZGitHub <email_z_github>
