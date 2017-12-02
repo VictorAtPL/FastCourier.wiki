@@ -141,7 +141,7 @@ Konsola pokazuje nam po odpaleniu strony, że musimy zaimportować moduł adapte
 > NickZGitHub <email_z_github>
 
 np.
-> VictorAtPL <p.podbielski@gmail.com>
+> VictorAtPL \<p.podbielski@gmail.com\>
 
 Z opcji pod spodem ma być zaznaczone tylko _Optimize imports_. Następnie najedź na Commit i kliknij Commit and push. W nowym oknie kliknij Push. Teraz Twoje zmiany widoczne są na GitHub. Należy zrobić Pull requesta, czyli zadanie dla mnie, w którym zweryfikuję kod, poprawność jego działania, a jak będzie źle to będziesz mógł wypchnąć kolejne zmiany na swojej gałęzi przez połączeniem Twojego kodu z głównym kodem aplikacji. Menu VCS -> Git -> Create Pull Request. W Title ważne aby było przekazane co jest głównym powodem Pull requesta, np. _Dodanie podstrony dodawania oferty wraz z formatką_. Kliknij OK. Pull request został utworzony. Wejdź na GitHub, odszukaj swój pull request i w Reviewers i Assigners dodaj mnie (VictorAtPL).
 
