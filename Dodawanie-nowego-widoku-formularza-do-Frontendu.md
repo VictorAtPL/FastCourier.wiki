@@ -52,6 +52,7 @@ Nie zapomnij też o zmianie ścieżki, którą będziesz wykorzystywał w menu!
 </mat-card>
 ```
 Po przejściu na przeglądarkę i odświeżeniu strony, w zakładce _Dodaj ofertę_ powinna pokazać się wprowadzona wcześniej informacja.
+
 13. Przejdźmy do dodawania formularza. Osadźmy go także w Mat Card. 
 ```html
 <mat-card>
