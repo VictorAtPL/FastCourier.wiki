@@ -16,7 +16,7 @@ Po kliknięciu w ok zostaniemy przeniesieni do swojej gałęzi.
 
 6. Póki co na potrzeby stworzenia formatek załóżmy, że jedna formatka - jeden komponent. Docelowo wiele formatek będzie w jednym komponencie (np. komponent OfertaComponent będzie miał w sobie szablony wyświetlania oferty, edytowania jej i dodawania). Załóżmy notację AkcjaNa_czymComponent, np. DodawanieOfertyComponent, EdytowanieOfertyComponent, LogowanieComponent, RejestracjaComponent, ZgloszenieUzytkownikaComponent, EdycjaProfiluUzytkownikaComponent etc.
 
-7. Stwórz komponent, któremu będziesz tworzył formatkę poprzez wydanie polecenia `ng g component StronaGlowna`. Zauważ że bez słowa Component, czyli np. `ng g component DodawanieOferty`.
+7. W terminalu (ALT + F12) stwórz komponent, któremu będziesz tworzył formatkę poprzez wydanie polecenia `ng g component StronaGlowna`. Zauważ że bez docelowa nazwa komponentu bedzie StronaGlownaComponent, ale wpisujemy bez slowa Component czyli np. `ng g component DodawanieOferty`.
 
 8. Przejdź do pliku app.module.ts. Nie możesz znaleźć pliku? Wciśnij dwa razy szybko shift i wpisz nazwę. Do tablicy o nazwie Routes dopisz przed ścieżką fallback-ową (path: **) taki kawałek kodu:
 ```javascript
